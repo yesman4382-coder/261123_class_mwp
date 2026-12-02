@@ -37,37 +37,40 @@ const sectionObserver = new IntersectionObserver(
 document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
 
 /* ---------- 3. 스크롤하면 부드럽게 나타나기 ---------- */
-const revealTargets = document.querySelectorAll('.about-photo, .about-text, .section-head, .menu-card, .visit-item, .visit-status, .visit-map');
+const revealObserver = reduceMotion
+  ? null
+  : new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
 
-if (reduceMotion) {
-  revealTargets.forEach((el) => el.classList.add('is-visible'));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  // 메뉴 카드는 같은 줄에서 왼쪽부터 조금씩 늦게 나타나게
-  // (화면 폭에 따라 3열/2열로 바뀌므로 지금 열 수를 읽어서 계산)
-  const menuGrid = document.querySelector('.menu-grid');
-  function setCardDelays() {
-    if (!menuGrid) return;
-    const columns = getComputedStyle(menuGrid).gridTemplateColumns.split(' ').length;
-    [...menuGrid.children].forEach((card, index) => {
-      card.style.transitionDelay = card.classList.contains('is-visible') ? '' : `${(index % columns) * 0.12}s`;
-    });
-  }
-  setCardDelays();
-  window.addEventListener('resize', setCardDelays);
-
-  revealTargets.forEach((el) => revealObserver.observe(el));
+// 요소들이 화면에 들어오면 나타나게 (menu.js 에서 새로 만든 카드에도 사용)
+function revealOnScroll(elements) {
+  elements.forEach((el) => {
+    if (revealObserver) revealObserver.observe(el);
+    else el.classList.add('is-visible');
+  });
 }
+
+// 메뉴 카드는 같은 줄에서 왼쪽부터 조금씩 늦게 나타나게
+// (화면 폭에 따라 4열/3열/2열로 바뀌므로 지금 열 수를 읽어서 계산)
+const menuGrid = document.querySelector('.menu-grid');
+function setCardDelays() {
+  if (!menuGrid || reduceMotion) return;
+  const columns = getComputedStyle(menuGrid).gridTemplateColumns.split(' ').length;
+  [...menuGrid.children].forEach((card, index) => {
+    card.style.transitionDelay = card.classList.contains('is-visible') ? '' : `${(index % columns) * 0.12}s`;
+  });
+}
+window.addEventListener('resize', setCardDelays);
+
+revealOnScroll(document.querySelectorAll('.about-photo, .about-text, .section-head, .visit-item, .visit-status, .visit-map'));
 
 /* ---------- 4. 영업 중 / 영업 종료 표시 (대구 = 한국 시간 기준) ---------- */
 const OPEN_HOUR = 9;

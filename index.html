@@ -13,7 +13,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Supabase: 라이브러리 → 연결 설정 순서로 불러오기 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+
   <script src="js/main.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/menu-card.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </head>
 <body>
 
@@ -25,6 +34,14 @@
       <a href="#menu">Menu</a>
       <a href="#visit">Visit</a>
     </nav>
+    <!-- 로그인 전: 로그인 버튼 / 로그인 후: 아이디 + 로그아웃 (js/auth.js) -->
+    <div class="account">
+      <a href="로그인.html" class="account-btn login-btn">로그인</a>
+      <div class="account-user" hidden>
+        <a href="마이페이지.html" class="account-name" title="마이페이지"></a>
+        <button type="button" class="account-btn logout-btn">로그아웃</button>
+      </div>
+    </div>
   </header>
 
   <main id="top">
@@ -66,56 +83,12 @@
         <h2 class="section-title">오늘의 메뉴</h2>
       </div>
 
-      <ul class="menu-grid">
-        <li class="menu-card">
-          <img src="images/hand-drip-coffee.jpg" alt="핸드드립 커피" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Coffee</span>
-            <h3 class="menu-name">Hand Drip Coffee</h3>
-            <p class="menu-price">6,000원</p>
-          </div>
-        </li>
-        <li class="menu-card">
-          <img src="images/cafe-latte.jpg" alt="라떼아트가 그려진 카페 라떼" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Coffee</span>
-            <h3 class="menu-name">Cafe Latte</h3>
-            <p class="menu-price">5,000원</p>
-          </div>
-        </li>
-        <li class="menu-card">
-          <img src="images/latte-with-cookie.jpg" alt="라떼와 초코칩 쿠키" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Coffee</span>
-            <h3 class="menu-name">Latte With Cookie</h3>
-            <p class="menu-price">6,500원</p>
-          </div>
-        </li>
-        <li class="menu-card">
-          <img src="images/strawberry-latte.jpg" alt="딸기를 올린 딸기 라떼" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Beverage</span>
-            <h3 class="menu-name">Strawberry Latte</h3>
-            <p class="menu-price">6,000원</p>
-          </div>
-        </li>
-        <li class="menu-card">
-          <img src="images/lemon-ade.jpg" alt="줄무늬 빨대를 꽂은 레몬 에이드" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Beverage</span>
-            <h3 class="menu-name">Lemon Ade</h3>
-            <p class="menu-price">5,500원</p>
-          </div>
-        </li>
-        <li class="menu-card">
-          <img src="images/tiramisu.jpg" alt="초콜릿 장식을 올린 티라미수" loading="lazy">
-          <div class="menu-info">
-            <span class="menu-category">Dessert</span>
-            <h3 class="menu-name">Tiramisu</h3>
-            <p class="menu-price">6,500원</p>
-          </div>
-        </li>
-      </ul>
+      <!-- 메뉴 카드는 Supabase의 menus 표에서 불러와 js/menu.js 가 채웁니다 -->
+      <p class="menu-status" role="status">메뉴를 불러오는 중이에요…</p>
+      <ul class="menu-grid"></ul>
+
+      <!-- 페이지 번호 (메뉴가 12개를 넘으면 나타남) -->
+      <nav class="menu-pagination" aria-label="메뉴 페이지" hidden></nav>
     </section>
 
     <!-- 4. 위치·영업시간 -->
@@ -149,6 +122,18 @@
     <p class="footer-logo">MELLOW BEAN</p>
     <p>&copy; <span class="year">2026</span> MELLOW BEAN. All rights reserved.</p>
   </footer>
+
+  <!-- 메뉴 설명 팝업 (메뉴 카드를 누르면 열림) -->
+  <dialog class="menu-modal" aria-labelledby="menu-modal-name">
+    <button type="button" class="menu-modal-close" aria-label="닫기">&times;</button>
+    <img class="menu-modal-img" src="" alt="">
+    <div class="menu-modal-body">
+      <span class="menu-category menu-modal-category"></span>
+      <h3 class="menu-name" id="menu-modal-name"></h3>
+      <p class="menu-price menu-modal-price"></p>
+      <p class="menu-modal-desc"></p>
+    </div>
+  </dialog>
 
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>직원 화면 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/staff.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">MELLOW BEAN</a>
+    <div class="account">
+      <a href="로그인.html" class="account-btn login-btn" hidden>로그인</a>
+      <div class="account-user" hidden>
+        <a href="마이페이지.html" class="account-name" title="마이페이지"></a>
+        <button type="button" class="account-btn logout-btn">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="mypage-status" role="status">불러오는 중이에요…</p>
+
+  <main class="auth staff-main" hidden>
+    <div class="auth-box">
+      <p class="eyebrow">Staff</p>
+      <h1 class="auth-title">스탬프 적립</h1>
+
+      <form id="find-form" method="post" novalidate>
+        <div class="field">
+          <label for="code">손님 번호 6자리</label>
+          <input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="6">
+        </div>
+        <button type="submit" class="btn auth-submit">손님 찾기</button>
+      </form>
+
+      <p class="auth-message staff-message" role="alert"></p>
+
+      <div class="staff-card" hidden>
+        <p class="staff-name"></p>
+        <p class="staff-count"></p>
+        <div class="field">
+          <label for="amount">적립할 잔 수 (1~10)</label>
+          <input id="amount" type="number" min="1" max="10" value="1">
+        </div>
+        <button type="button" class="btn auth-submit staff-earn">적립하기</button>
+        <div class="withdraw-buttons staff-more">
+          <button type="button" class="account-btn staff-cancel">1개 취소</button>
+          <button type="button" class="account-btn staff-redeem">무료 음료 사용</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

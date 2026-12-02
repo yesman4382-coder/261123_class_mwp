@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이페이지 | MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/menu-card.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/mypage.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">MELLOW BEAN</a>
+    <div class="account">
+      <a href="로그인.html" class="account-btn login-btn" hidden>로그인</a>
+      <div class="account-user" hidden>
+        <a href="마이페이지.html" class="account-name" title="마이페이지"></a>
+        <button type="button" class="account-btn logout-btn">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="mypage-status" role="status">불러오는 중이에요…</p>
+
+  <main class="mypage" hidden>
+
+    <!-- 인사말 -->
+    <section class="mypage-hello">
+      <p class="eyebrow">My page</p>
+      <h1 class="mypage-title"><span class="my-name"></span>님, <span>오늘도 편안한 저녁 되세요</span></h1>
+      <p class="my-info"></p>
+    </section>
+
+    <!-- 나의 스탬프 (직원이 직원.html 에서 적립) -->
+    <section class="mypage-section">
+      <h2 class="mypage-heading">나의 스탬프 <span class="stamp-count"></span></h2>
+      <p class="stamp-status" role="status">불러오는 중이에요…</p>
+      <div class="stamp-box" hidden>
+        <div class="stamp-dots" aria-hidden="true"></div>
+        <p class="stamp-text"></p>
+        <p class="stamp-code">내 손님 번호 <strong></strong><span>주문할 때 직원에게 보여 주세요.</span></p>
+        <p class="stamp-staff" hidden><a href="직원.html">직원 화면으로 가기</a></p>
+      </div>
+    </section>
+
+    <!-- 찜한 메뉴 -->
+    <section class="mypage-section">
+      <h2 class="mypage-heading">찜한 메뉴 <span class="fav-count"></span></h2>
+      <p class="fav-status" role="status">불러오는 중이에요…</p>
+      <ul class="menu-grid"></ul>
+      <p class="mypage-more"><a href="index.html#menu">메뉴 보러 가기</a></p>
+    </section>
+
+    <!-- 내 정보 관리 -->
+    <section class="mypage-section">
+      <h2 class="mypage-heading">내 정보 관리</h2>
+      <div class="mypage-forms">
+
+        <form id="nickname-form" class="mypage-form" method="post" novalidate>
+          <h3>닉네임 변경</h3>
+          <div class="field">
+            <label for="nickname">닉네임</label>
+            <input id="nickname" name="nickname" type="text" autocomplete="nickname" maxlength="10" aria-describedby="nickname-hint">
+            <p class="field-hint" id="nickname-hint">2~10자</p>
+          </div>
+          <p class="auth-message" role="alert"></p>
+          <button type="submit" class="btn auth-submit">닉네임 변경</button>
+        </form>
+
+        <form id="password-form" class="mypage-form" method="post" novalidate>
+          <h3>비밀번호 변경</h3>
+          <!-- 브라우저의 비밀번호 저장 기능이 아이디를 알 수 있게 -->
+          <input name="username" type="text" autocomplete="username" hidden>
+          <div class="field">
+            <label for="current">지금 비밀번호</label>
+            <input id="current" name="current" type="password" autocomplete="current-password" maxlength="64">
+          </div>
+          <div class="field">
+            <label for="password">새 비밀번호</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" maxlength="64" aria-describedby="password-hint">
+            <p class="field-hint" id="password-hint">8자 이상</p>
+          </div>
+          <div class="field">
+            <label for="passwordCheck">새 비밀번호 확인</label>
+            <input id="passwordCheck" name="passwordCheck" type="password" autocomplete="new-password" maxlength="64">
+          </div>
+          <p class="auth-message" role="alert"></p>
+          <button type="submit" class="btn auth-submit">비밀번호 변경</button>
+        </form>
+
+      </div>
+      <p class="withdraw-line"><button type="button" class="withdraw-open">회원 탈퇴</button></p>
+    </section>
+
+  </main>
+
+  <!-- 메뉴 설명 팝업 -->
+  <dialog class="menu-modal" aria-labelledby="menu-modal-name">
+    <button type="button" class="menu-modal-close" aria-label="닫기">&times;</button>
+    <img class="menu-modal-img" src="" alt="">
+    <div class="menu-modal-body">
+      <span class="menu-category menu-modal-category"></span>
+      <h3 class="menu-name" id="menu-modal-name"></h3>
+      <p class="menu-price menu-modal-price"></p>
+      <p class="menu-modal-desc"></p>
+    </div>
+  </dialog>
+
+  <!-- 회원 탈퇴 확인 창 -->
+  <dialog class="withdraw-modal" aria-labelledby="withdraw-title">
+    <form id="withdraw-form" method="post" novalidate>
+      <h2 id="withdraw-title">정말 탈퇴할까요?</h2>
+      <p class="withdraw-text">계정과 닉네임, 찜한 메뉴, 스탬프가 모두 지워지고 <strong>되돌릴 수 없어요.</strong></p>
+      <input name="username" type="text" autocomplete="username" hidden>
+      <!-- 아이디 회원: 비밀번호 / 소셜 회원: "탈퇴" 입력 -->
+      <div class="field withdraw-password">
+        <label for="withdrawPassword">비밀번호를 입력해 주세요</label>
+        <input id="withdrawPassword" name="withdrawPassword" type="password" autocomplete="current-password" maxlength="64">
+      </div>
+      <div class="field withdraw-word" hidden>
+        <label for="withdrawWord">확인을 위해 <strong>탈퇴</strong>라고 적어 주세요</label>
+        <input id="withdrawWord" name="withdrawWord" type="text" autocomplete="off" maxlength="10">
+      </div>
+      <p class="auth-message" role="alert"></p>
+      <div class="withdraw-buttons">
+        <button type="button" class="account-btn withdraw-cancel">취소</button>
+        <button type="submit" class="account-btn withdraw-submit">탈퇴하기</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
